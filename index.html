@@ -1,1 +1,134 @@
-in
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora PAU</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .caja {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      color: #4a3f8c;
+      font-size: 22px;
+      text-align: center;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #5568d3;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #f3f0ff;
+      text-align: center;
+      font-size: 16px;
+      color: #4a3f8c;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Calculadora de Nota PAU</h1>
+
+    <label>Media de Bachillerato (0-10):</label>
+    <input type="number" id="bach" step="0.01" min="0" max="10" placeholder="Ej: 8.0">
+
+    <label>Fase Obligatoria (0-10):</label>
+    <input type="number" id="faseOb" step="0.01" min="0" max="10" placeholder="Ej: 7.5">
+
+    <label>Específica 1 (0-10):</label>
+    <input type="number" id="esp1" step="0.01" min="0" max="10" value="0">
+    <select id="pond1">
+      <option value="0.2">Pondera 0.2</option>
+      <option value="0.1">Pondera 0.1</option>
+    </select>
+
+    <label>Específica 2 (0-10):</label>
+    <input type="number" id="esp2" step="0.01" min="0" max="10" value="0">
+    <select id="pond2">
+      <option value="0.2">Pondera 0.2</option>
+      <option value="0.1">Pondera 0.1</option>
+    </select>
+
+    <button onclick="calcular()">Calcular Nota Final</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      let bach = parseFloat(document.getElementById("bach").value);
+      let faseOb = parseFloat(document.getElementById("faseOb").value);
+      let esp1 = parseFloat(document.getElementById("esp1").value) || 0;
+      let pond1 = parseFloat(document.getElementById("pond1").value);
+      let esp2 = parseFloat(document.getElementById("esp2").value) || 0;
+      let pond2 = parseFloat(document.getElementById("pond2").value);
+
+      let div = document.getElementById("resultado");
+      div.style.display = "block";
+
+      // Validación igual que el if de Python
+      if (isNaN(bach) || isNaN(faseOb) || bach < 0 || bach > 10 || faseOb < 0 || faseOb > 10) {
+        div.style.color = "#b91c1c";
+        div.style.backgroundColor = "#fee2e2";
+        div.innerHTML = "Error: introduce notas válidas entre 0 y 10.";
+        return;
+      }
+
+      let notaAcceso = (bach * 0.6) + (faseOb * 0.4);
+      let notaFinal = notaAcceso + (esp1 * pond1) + (esp2 * pond2);
+
+      div.style.color = "#4a3f8c";
+      div.style.backgroundColor = "#f3f0ff";
+      div.innerHTML = `Nota de acceso: ${notaAcceso.toFixed(2)} / 10<br><br>TU NOTA FINAL: ${notaFinal.toFixed(3)} / 14`;
+    }
+  </script>
+</body>
+</html>
